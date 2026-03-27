@@ -1,0 +1,212 @@
+VERSION ""
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: ToF_Sensor Monitor
+
+
+BO_ 1041 ToF_Row0: 8 ToF_Sensor
+ SG_ ToF_Z0_Rsvd : 11|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z0_Status : 9|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z0_Dist : 0|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z1_Rsvd : 27|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z1_Status : 25|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z1_Dist : 16|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z2_Rsvd : 43|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z2_Status : 41|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z2_Dist : 32|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z3_Rsvd : 59|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z3_Status : 57|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z3_Dist : 48|9@1+ (1,0) [0|511] "cm" Monitor
+
+BO_ 1042 ToF_Row1: 8 ToF_Sensor
+ SG_ ToF_Z4_Rsvd : 11|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z4_Status : 9|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z4_Dist : 0|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z5_Rsvd : 27|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z5_Status : 25|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z5_Dist : 16|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z6_Rsvd : 43|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z6_Status : 41|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z6_Dist : 32|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z7_Rsvd : 59|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z7_Status : 57|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z7_Dist : 48|9@1+ (1,0) [0|511] "cm" Monitor
+
+BO_ 1043 ToF_Row2: 8 ToF_Sensor
+ SG_ ToF_Z8_Rsvd : 11|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z8_Status : 9|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z8_Dist : 0|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z9_Rsvd : 27|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z9_Status : 25|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z9_Dist : 16|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z10_Rsvd : 43|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z10_Status : 41|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z10_Dist : 32|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z11_Rsvd : 59|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z11_Status : 57|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z11_Dist : 48|9@1+ (1,0) [0|511] "cm" Monitor
+
+BO_ 1044 ToF_Row3: 8 ToF_Sensor
+ SG_ ToF_Z12_Rsvd : 11|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z12_Status : 9|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z12_Dist : 0|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z13_Rsvd : 27|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z13_Status : 25|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z13_Dist : 16|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z14_Rsvd : 43|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z14_Status : 41|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z14_Dist : 32|9@1+ (1,0) [0|511] "cm" Monitor
+ SG_ ToF_Z15_Rsvd : 59|5@1+ (1,0) [0|0] "" Monitor
+ SG_ ToF_Z15_Status : 57|2@1+ (1,0) [0|3] "" Monitor
+ SG_ ToF_Z15_Dist : 48|9@1+ (1,0) [0|511] "cm" Monitor
+
+BO_ 1045 ToF_Status: 8 ToF_Sensor
+ SG_ ToF_Resolution : 0|8@1+ (1,0) [0|64] "zones" Monitor
+ SG_ ToF_RangingFreq : 8|8@1+ (1,0) [0|60] "Hz" Monitor
+ SG_ ToF_SensorStatus : 16|8@1+ (1,0) [0|255] "" Monitor
+ SG_ ToF_FrameCount : 24|16@1+ (1,0) [0|65535] "" Monitor
+ SG_ ToF_ErrorCount : 40|16@1+ (1,0) [0|65535] "" Monitor
+ SG_ ToF_Reserved : 56|8@1+ (1,0) [0|255] "" Monitor
+
+
+CM_ BU_ ToF_Sensor "S32K144 VL53L5CX ToF Multizone Sensor Node - Raw Data Relay";
+CM_ BU_ Monitor "CAN Bus Monitor / Main Processor Receiver Node";
+CM_ BO_ 1041 "Zone data for scene row 0 (top). Zones 0-3, left to right. 4x4 mode, transposed to scene order. Each zone: uint16 LE, bit[8:0]=distance_cm, bit[10:9]=status, bit[15:11]=reserved.";
+CM_ BO_ 1042 "Zone data for scene row 1. Zones 4-7, left to right. 4x4 mode, transposed to scene order. Each zone: uint16 LE, bit[8:0]=distance_cm, bit[10:9]=status, bit[15:11]=reserved.";
+CM_ BO_ 1043 "Zone data for scene row 2. Zones 8-11, left to right. 4x4 mode, transposed to scene order. Each zone: uint16 LE, bit[8:0]=distance_cm, bit[10:9]=status, bit[15:11]=reserved.";
+CM_ BO_ 1044 "Zone data for scene row 3 (bottom). Zones 12-15, left to right. 4x4 mode, transposed to scene order. Each zone: uint16 LE, bit[8:0]=distance_cm, bit[10:9]=status, bit[15:11]=reserved.";
+CM_ BO_ 1045 "Sensor status: resolution, ranging frequency, sensor health, frame counter, error counter.";
+CM_ SG_ 1041 ToF_Z0_Dist "Distance in cm for zone 0 (top-left). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1041 ToF_Z0_Status "Zone 0 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1041 ToF_Z0_Rsvd "Reserved for future use.";
+CM_ SG_ 1041 ToF_Z1_Dist "Distance in cm for zone 1 (top, col 1). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1041 ToF_Z1_Status "Zone 1 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1041 ToF_Z1_Rsvd "Reserved for future use.";
+CM_ SG_ 1041 ToF_Z2_Dist "Distance in cm for zone 2 (top, col 2). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1041 ToF_Z2_Status "Zone 2 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1041 ToF_Z2_Rsvd "Reserved for future use.";
+CM_ SG_ 1041 ToF_Z3_Dist "Distance in cm for zone 3 (top-right). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1041 ToF_Z3_Status "Zone 3 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1041 ToF_Z3_Rsvd "Reserved for future use.";
+CM_ SG_ 1042 ToF_Z4_Dist "Distance in cm for zone 4 (row 1, col 0). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1042 ToF_Z4_Status "Zone 4 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1042 ToF_Z4_Rsvd "Reserved for future use.";
+CM_ SG_ 1042 ToF_Z5_Dist "Distance in cm for zone 5 (row 1, col 1). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1042 ToF_Z5_Status "Zone 5 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1042 ToF_Z5_Rsvd "Reserved for future use.";
+CM_ SG_ 1042 ToF_Z6_Dist "Distance in cm for zone 6 (row 1, col 2). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1042 ToF_Z6_Status "Zone 6 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1042 ToF_Z6_Rsvd "Reserved for future use.";
+CM_ SG_ 1042 ToF_Z7_Dist "Distance in cm for zone 7 (row 1, col 3). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1042 ToF_Z7_Status "Zone 7 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1042 ToF_Z7_Rsvd "Reserved for future use.";
+CM_ SG_ 1043 ToF_Z8_Dist "Distance in cm for zone 8 (row 2, col 0). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1043 ToF_Z8_Status "Zone 8 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1043 ToF_Z8_Rsvd "Reserved for future use.";
+CM_ SG_ 1043 ToF_Z9_Dist "Distance in cm for zone 9 (row 2, col 1). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1043 ToF_Z9_Status "Zone 9 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1043 ToF_Z9_Rsvd "Reserved for future use.";
+CM_ SG_ 1043 ToF_Z10_Dist "Distance in cm for zone 10 (row 2, col 2). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1043 ToF_Z10_Status "Zone 10 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1043 ToF_Z10_Rsvd "Reserved for future use.";
+CM_ SG_ 1043 ToF_Z11_Dist "Distance in cm for zone 11 (row 2, col 3). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1043 ToF_Z11_Status "Zone 11 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1043 ToF_Z11_Rsvd "Reserved for future use.";
+CM_ SG_ 1044 ToF_Z12_Dist "Distance in cm for zone 12 (bottom-left). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1044 ToF_Z12_Status "Zone 12 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1044 ToF_Z12_Rsvd "Reserved for future use.";
+CM_ SG_ 1044 ToF_Z13_Dist "Distance in cm for zone 13 (bottom, col 1). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1044 ToF_Z13_Status "Zone 13 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1044 ToF_Z13_Rsvd "Reserved for future use.";
+CM_ SG_ 1044 ToF_Z14_Dist "Distance in cm for zone 14 (bottom, col 2). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1044 ToF_Z14_Status "Zone 14 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1044 ToF_Z14_Rsvd "Reserved for future use.";
+CM_ SG_ 1044 ToF_Z15_Dist "Distance in cm for zone 15 (bottom-right). 0-400 valid, 511=invalid/no target.";
+CM_ SG_ 1044 ToF_Z15_Status "Zone 15 target status. 0=valid, 1=sigma high, 2=error, 3=no target.";
+CM_ SG_ 1044 ToF_Z15_Rsvd "Reserved for future use.";
+CM_ SG_ 1045 ToF_Resolution "Current resolution: 16 = 4x4 mode, 64 = 8x8 mode.";
+CM_ SG_ 1045 ToF_RangingFreq "Ranging frequency in Hz (e.g. 10 = 10Hz).";
+CM_ SG_ 1045 ToF_SensorStatus "Sensor status: 0=OK, 1=Init error, 2=I2C error, 3=FW download fail.";
+CM_ SG_ 1045 ToF_FrameCount "Rolling frame counter (number of ranging frames relayed).";
+CM_ SG_ 1045 ToF_ErrorCount "Cumulative I2C error count since last reset.";
+CM_ SG_ 1045 ToF_Reserved "Reserved for future use.";
+
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ SG_  "SPN" INT 0 524287;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_  "DatabaseVersion" STRING ;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "ProtocolType" STRING ;
+BA_DEF_  "DatabaseCompiler" STRING ;
+BA_DEF_DEF_  "GenMsgCycleTime" 100;
+BA_DEF_DEF_  "SPN" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_  "DatabaseVersion" "Code Generator";
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "ProtocolType" "";
+BA_DEF_DEF_  "DatabaseCompiler" "";
+BA_ "DatabaseVersion" "1.0.0";
+BA_ "DatabaseCompiler" "Ancit Consulting (www.ancitconsulting.com)";
+BA_ "BusType" "CAN";
+BA_ "ProtocolType" "CAN";
+BA_ "VFrameFormat" BO_ 1041 0;
+BA_ "VFrameFormat" BO_ 1042 0;
+BA_ "VFrameFormat" BO_ 1043 0;
+BA_ "VFrameFormat" BO_ 1044 0;
+BA_ "VFrameFormat" BO_ 1045 0;
+BA_ "GenMsgCycleTime" BO_ 1041 100;
+BA_ "GenMsgCycleTime" BO_ 1042 100;
+BA_ "GenMsgCycleTime" BO_ 1043 100;
+BA_ "GenMsgCycleTime" BO_ 1044 100;
+BA_ "GenMsgCycleTime" BO_ 1045 100;
+
+VAL_ 1041 ToF_Z0_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1041 ToF_Z1_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1041 ToF_Z2_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1041 ToF_Z3_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1042 ToF_Z4_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1042 ToF_Z5_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1042 ToF_Z6_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1042 ToF_Z7_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1043 ToF_Z8_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1043 ToF_Z9_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1043 ToF_Z10_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1043 ToF_Z11_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1044 ToF_Z12_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1044 ToF_Z13_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1044 ToF_Z14_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1044 ToF_Z15_Status 0 "Valid" 1 "Sigma_High" 2 "Error" 3 "No_Target" ;
+VAL_ 1045 ToF_SensorStatus 0 "OK" 1 "Init_Error" 2 "I2C_Error" 3 "FW_Download_Fail" ;
+
