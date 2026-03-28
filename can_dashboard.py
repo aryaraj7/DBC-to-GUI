@@ -8,16 +8,28 @@ Tabs:
   3. Signal Map      — DBC structure: messages → signals with all properties
   4. ToF 4×4 Grid   — VL53L5CX colour-coded distance grid
 
+Supported CAN interfaces:
+  - TOSUN TC1001  : --interface tosun   (requires libTSCANAPI, Windows/Linux)
+  - SLCAN/CANable : --interface slcan   --channel COM3  (or /dev/ttyUSBx)
+  - PEAK PCAN     : --interface pcan    --channel PCAN_USBBUS1
+  - SocketCAN     : --interface socketcan --channel can0
+  - Virtual demo  : --interface virtual  (simulated ToF data, no hardware)
+
 Requirements:
     pip install python-can cantools
+    pip install libTSCANAPI          (only for TOSUN TC1001)
 """
 
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+import struct
 import threading
 import time
+import math
+import random
 import sys
 import os
+from ctypes import c_size_t, c_int, c_uint8
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
@@ -39,6 +51,162 @@ if _MISSING:
         "Please install the following and restart:\n\n"
         f"  pip install {' '.join(_MISSING)}")
     _r.destroy(); sys.exit(1)
+
+# ── Optional TOSUN support ────────────────────────────────────────────────────
+HAS_TOSUN = False
+try:
+    from libTSCANAPI import (
+        initialize_lib_tsmaster, finalize_lib_tscan,
+        tsapp_connect, tsapp_disconnect_all,
+        tsapp_configure_baudrate_can,
+        tsapp_receive_can_msgs,
+        CYCONFIGURATION,
+        CYCONFIGURATION as _cy,
+        TLIBCAN,
+    )
+    HAS_TOSUN = True
+except ImportError:
+    pass
+except Exception:
+    pass
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  CAN bus wrappers  (TOSUN + Virtual demo)
+# ══════════════════════════════════════════════════════════════════════════════
+
+class _SimpleMsg:
+    """Lightweight CAN message compatible with python-can's Message."""
+    __slots__ = ("arbitration_id", "dlc", "data", "timestamp")
+
+    def __init__(self, arb_id, dlc, data, timestamp=0.0):
+        self.arbitration_id = arb_id
+        self.dlc = dlc
+        self.data = data
+        self.timestamp = timestamp
+
+
+class TosunBus:
+    """Wrapper around libTSCANAPI that presents a python-can-like interface.
+    Works on Windows and Linux only (requires libTSCAN native library)."""
+
+    def __init__(self, channel: str = "", bitrate: int = 500_000):
+        if not HAS_TOSUN:
+            raise RuntimeError(
+                "libTSCANAPI is not installed or not supported on this OS.\n\n"
+                "Install with:  pip install libTSCANAPI\n"
+                "Supported on:  Windows 64-bit, Linux 64-bit")
+
+        initialize_lib_tsmaster(True, False)
+        self._handle = c_size_t(0)
+        serial = channel.encode() if channel else b""
+        ret = tsapp_connect(serial, self._handle)
+        if ret != 0:
+            raise RuntimeError(
+                f"TOSUN connect failed (code {ret}).\n"
+                "Check that TC1001 is plugged in and not in use by TS Master.")
+
+        kbaud = bitrate // 1000
+        tsapp_configure_baudrate_can(self._handle, 0, kbaud, True)
+        self._alive = True
+
+    def recv(self, timeout: float = 1.0):
+        if not self._alive:
+            return None
+        buf = (TLIBCAN * 1)()
+        buf_size = c_int(1)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            buf_size.value = 1
+            tsapp_receive_can_msgs(self._handle, buf, buf_size, 0, 0xFF)
+            if buf_size.value > 0:
+                m = buf[0]
+                dlc = min(m.FDLC, 8)
+                data = bytes(m.FData[:dlc])
+                return _SimpleMsg(m.FIdentifier, dlc, data,
+                                  m.FTimeUs / 1_000_000.0)
+            time.sleep(0.001)
+        return None
+
+    def shutdown(self):
+        if self._alive:
+            self._alive = False
+            try:
+                tsapp_disconnect_all()
+                finalize_lib_tscan()
+            except Exception:
+                pass
+
+
+class VirtualToFBus:
+    """Simulates a VL53L5CX sensor sending CAN messages for GUI testing.
+    No hardware required — generates realistic distance data."""
+
+    def __init__(self, bitrate: int = 500_000):
+        self._alive = True
+        self._t0 = time.monotonic()
+        self._frame = 0
+        self._q: list[_SimpleMsg] = []
+        self._next_gen = 0.0
+
+    def _generate_frame(self):
+        """Generate one set of CAN messages (0x411–0x415) with simulated data."""
+        t = time.monotonic() - self._t0
+        ts = time.monotonic()
+        self._frame += 1
+
+        for row in range(4):
+            payload = bytearray(8)
+            for col in range(4):
+                zone = row * 4 + col
+                # Simulate varying distances per zone
+                base = 80 + 60 * math.sin(t * 0.5 + zone * 0.4)
+                wave = 40 * math.sin(t * 1.2 + zone * 0.7)
+                dist = int(max(5, min(400, base + wave)))
+
+                # Occasionally simulate no-target or sigma-high
+                r = random.random()
+                if r < 0.03:
+                    status = 3; dist = 511  # No target
+                elif r < 0.06:
+                    status = 1              # Sigma high
+                else:
+                    status = 0              # Valid
+
+                word = (dist & 0x1FF) | ((status & 0x03) << 9)
+                struct.pack_into('<H', payload, col * 2, word)
+
+            msg_id = 0x411 + row
+            self._q.append(_SimpleMsg(msg_id, 8, bytes(payload), ts))
+
+        # Status message (0x415)
+        status_payload = bytearray(7)
+        status_payload[0] = 16          # resolution = 16 zones
+        status_payload[1] = 10          # frequency = 10 Hz
+        status_payload[2] = 0           # sensor status = OK
+        struct.pack_into('<H', status_payload, 3, self._frame & 0xFFFF)
+        struct.pack_into('<H', status_payload, 5, 0)  # error count
+        self._q.append(_SimpleMsg(0x415, 7, bytes(status_payload), ts))
+
+    def recv(self, timeout: float = 1.0):
+        if not self._alive:
+            return None
+        now = time.monotonic()
+        # Generate a new batch every 100ms (10 Hz)
+        if now >= self._next_gen:
+            self._generate_frame()
+            self._next_gen = now + 0.1
+
+        if self._q:
+            return self._q.pop(0)
+
+        # Wait a bit then check again
+        time.sleep(min(0.02, timeout))
+        return None
+
+    def shutdown(self):
+        self._alive = False
+
 
 # ── Palette ────────────────────────────────────────────────────────────────────
 C_BG      = "#1e1e2e"
@@ -301,18 +469,22 @@ class CANDashboard(tk.Tk):
             side="left", fill="y", padx=6, pady=3)
 
         ttk.Label(tb, text="Interface:", font=("Helvetica", F_BASE)).pack(side="left", padx=(6, 2))
-        self._iface_var = tk.StringVar(value="slcan")
-        ttk.Combobox(tb, textvariable=self._iface_var, width=11,
-                     values=["slcan","pcan","socketcan",
-                              "kvaser","vector","virtual"],
+        _iface_list = ["tosun", "slcan", "pcan", "socketcan",
+                       "kvaser", "vector", "virtual (demo)"]
+        self._iface_var = tk.StringVar(value="tosun")
+        iface_cb = ttk.Combobox(tb, textvariable=self._iface_var, width=14,
+                     values=_iface_list,
                      state="readonly",
-                     font=("Helvetica", F_BASE)).pack(side="left", padx=(0, 8))
+                     font=("Helvetica", F_BASE))
+        iface_cb.pack(side="left", padx=(0, 8))
+        iface_cb.bind("<<ComboboxSelected>>", self._on_iface_change)
 
         ttk.Label(tb, text="Channel:", font=("Helvetica", F_BASE)).pack(side="left", padx=(0, 2))
-        self._ch_var = tk.StringVar(value="/dev/tty.usbmodem1")
-        ttk.Entry(tb, textvariable=self._ch_var,
+        self._ch_var = tk.StringVar(value="(auto-detect)")
+        self._ch_entry = ttk.Entry(tb, textvariable=self._ch_var,
                   width=22,
-                  font=("Helvetica", F_BASE)).pack(side="left", padx=(0, 8))
+                  font=("Helvetica", F_BASE))
+        self._ch_entry.pack(side="left", padx=(0, 8))
 
         ttk.Label(tb, text="Bitrate:", font=("Helvetica", F_BASE)).pack(side="left", padx=(0, 2))
         self._br_var = tk.StringVar(value="500000")
@@ -569,6 +741,26 @@ class CANDashboard(tk.Tk):
         _sep()
         self._sb_dbc   = _lbl("DBC: not loaded")
 
+    # ── TOOLBAR HELPERS ─────────────────────────────────────────────────────
+
+    def _on_iface_change(self, _event=None):
+        """Update channel hint when interface selection changes."""
+        iface = self._iface_var.get()
+        hints = {
+            "tosun":          "(auto-detect)",
+            "slcan":          "COM3",
+            "pcan":           "PCAN_USBBUS1",
+            "socketcan":      "can0",
+            "kvaser":         "0",
+            "vector":         "0",
+            "virtual (demo)": "(no hardware)",
+        }
+        self._ch_var.set(hints.get(iface, ""))
+        is_virtual = "virtual" in iface
+        is_tosun = iface == "tosun"
+        state = "disabled" if is_virtual else "normal"
+        self._ch_entry.configure(state=state)
+
     # ── ACTIONS ───────────────────────────────────────────────────────────────
 
     def _browse_dbc(self):
@@ -704,6 +896,9 @@ class CANDashboard(tk.Tk):
     def _connect(self):
         iface   = self._iface_var.get().strip()
         channel = self._ch_var.get().strip()
+        # Clean up placeholder text
+        if channel in ("(auto-detect)", "(no hardware)"):
+            channel = ""
         try:
             bitrate = int(self._br_var.get())
         except ValueError:
@@ -743,18 +938,25 @@ class CANDashboard(tk.Tk):
 
     def _can_loop(self, iface, channel, bitrate):
         try:
-            self.bus = can.interface.Bus(interface=iface,
-                                          channel=channel,
-                                          bitrate=bitrate)
+            if "virtual" in iface:
+                self.bus = VirtualToFBus(bitrate=bitrate)
+            elif iface == "tosun":
+                self.bus = TosunBus(channel=channel, bitrate=bitrate)
+            else:
+                self.bus = can.interface.Bus(interface=iface,
+                                              channel=channel,
+                                              bitrate=bitrate)
         except Exception as exc:
+            err = str(exc)
             self.after(0, lambda: messagebox.showerror(
                 "CAN Connection Failed",
-                f"Could not open bus:\n\n{exc}\n\n"
-                "Examples:\n"
-                "  slcan   + /dev/tty.usbmodemXXXX  (CANable, macOS)\n"
-                "  pcan    + PCAN_USBBUS1\n"
+                f"Could not open bus:\n\n{err}\n\n"
+                "Supported interfaces:\n"
+                "  tosun         (TOSUN TC1001, auto-detect)\n"
+                "  slcan  + COM3  (CANable USB)\n"
+                "  pcan   + PCAN_USBBUS1\n"
                 "  socketcan + can0  (Linux)\n"
-                "  virtual + test  (no hardware)"))
+                "  virtual (demo)  (no hardware)"))
             self.after(0, lambda: self._conn_btn.configure(
                 text="▶  Connect", style="Go.TButton"))
             return
